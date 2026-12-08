@@ -2,16 +2,43 @@
 
 https://github.com/DeterminateSystems/nix-installer
 
+# Local setup
+
+    cp username.nix.sample username.nix
+    id -un
+
+Edit username.nix to contain your macOS username as a quoted Nix string.
+username.nix is ignored by Git; create it separately on each laptop.
+Use path:. in flake commands so Nix includes this ignored file.
+
 # Packages
 
     # initial install
-    nix profile add --no-write-lock-file .
+    nix profile add path:.
 
     # list
     nix profile list
 
     # upgrade
-    nix profile upgrade --all --no-write-lock-file
+    nix flake update --flake path:.
+    nix profile upgrade --all
 
+# Homebrew
 
+Install Homebrew first: https://brew.sh
+Edit homebrew.brews and homebrew.casks in flake.nix to choose packages.
+The initial lists contain mas, Firefox, and Rectangle.
+Determinate continues managing Nix; nix-darwin manages Homebrew packages.
+
+    # initial activation
+    sudo nix run github:nix-darwin/nix-darwin/master#darwin-rebuild -- switch --flake path:.#mac
+
+    # apply configuration changes and update Homebrew packages
+    sudo darwin-rebuild switch --flake path:.#mac
+
+    # update flake dependencies before applying
+    nix flake update --flake path:.
+    sudo darwin-rebuild switch --flake path:.#mac
+
+Homebrew package versions are not pinned by flake.lock.
 
