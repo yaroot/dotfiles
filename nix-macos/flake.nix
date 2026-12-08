@@ -56,7 +56,6 @@
         ripgrep
         silver-searcher-ng
         tmux
-        yazi
         zstd
 
         devenv
@@ -70,9 +69,11 @@
         # prometheus.cli
 
         blocky
+        coredns
         curlie
         delta
         difftastic
+        dnscontrol
         duckdb
         dust
         eza
@@ -88,10 +89,11 @@
         syncthing
         tig
         zola
+
         #lsd
         #lla
-        #dnscontrol
         #minio-client
+        #yazi
       ];
     };
   };
