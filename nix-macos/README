@@ -10,18 +10,22 @@ https://github.com/DeterminateSystems/nix-installer
 Edit username.nix to contain your macOS username as a quoted Nix string.
 username.nix is ignored by Git; create it separately on each laptop.
 Use path:. in flake commands so Nix includes this ignored file.
+flake.lock is also ignored by Git, so dependency pins can stay local.
+--no-write-lock-file prevents install and activation commands from writing
+the lock file. Explicit nix flake update commands still update the local
+lock file; keep it so subsequent commands use the updated dependencies.
 
 # Packages
 
     # initial install
-    nix profile add path:.
+    nix profile add --no-write-lock-file path:.
 
     # list
     nix profile list
 
     # upgrade
     nix flake update --flake path:.
-    nix profile upgrade --all
+    nix profile upgrade --all --no-write-lock-file
 
 # Homebrew
 
@@ -31,14 +35,14 @@ The initial lists contain mas, Firefox, and Rectangle.
 Determinate continues managing Nix; nix-darwin manages Homebrew packages.
 
     # initial activation
-    sudo nix run github:nix-darwin/nix-darwin/master#darwin-rebuild -- switch --flake path:.#mac
+    sudo nix run --no-write-lock-file github:nix-darwin/nix-darwin/master#darwin-rebuild -- switch --flake path:.#mac --no-write-lock-file
 
     # apply configuration changes and update Homebrew packages
-    sudo darwin-rebuild switch --flake path:.#mac
+    sudo darwin-rebuild switch --flake path:.#mac --no-write-lock-file
 
     # update flake dependencies before applying
     nix flake update --flake path:.
-    sudo darwin-rebuild switch --flake path:.#mac
+    sudo darwin-rebuild switch --flake path:.#mac --no-write-lock-file
 
 Homebrew package versions are not pinned by flake.lock.
 
