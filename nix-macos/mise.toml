@@ -21,6 +21,7 @@
 # rclone-ui
 # steamcmd
 # taskexplorer
+# transmit
 # ungoogled-chromium
 # vmware-fusion
 # wireshark-app
@@ -36,7 +37,6 @@
 "macos-app:rectangle" = { cask = "rectangle", os = "macos" }
 "macos-app:scroll-reverser" = { cask = "scroll-reverser", os = "macos" }
 "macos-app:sloth" = { cask = "sloth", os = "macos" }
-"macos-app:transmit" = { cask = "transmit", os = "macos" }
 
 # Direct app download: the cask includes CLI artifacts, completions, or scripts.
 [bootstrap.packages."macos-app:calibre"]
@@ -76,6 +76,15 @@ version = "1.15.1"
 url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.15.1/Obsidian-1.15.1.dmg"
 sha256 = "e05c7e3e2262b14c965bb246dcb74a30fc9098bd669e42957c4d9f788d04fdf4"
 artifact = "Obsidian.app"
+os = "macos/arm64"
+
+# Direct app download: macos-app does not support third-party tap casks.
+# Source: https://github.com/l0ng-ai/homebrew-tap/blob/main/Casks/openidea.rb
+[bootstrap.packages."macos-app:openidea"]
+version = "0.1.58"
+url = "https://github.com/l0ng-ai/openidea/releases/download/v{{version}}/OpenIDEA_{{version}}_aarch64.dmg"
+sha256 = "920599dff94333d0071ee9b9311024759d988502ba787ed948d5885c36f11eaf"
+artifact = "OpenIDEA.app"
 os = "macos/arm64"
 
 # Direct app download: the cask includes CLI artifacts, completions, or scripts.
