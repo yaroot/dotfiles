@@ -47,6 +47,14 @@
 # os = "macos/arm64"
 
 # Direct app download: the cask includes CLI artifacts, completions, or scripts.
+[bootstrap.packages."macos-app:coteditor"]
+version = "7.2.0"
+url = "https://github.com/coteditor/CotEditor/releases/download/{{version}}/CotEditor_{{version}}.dmg"
+sha256 = "7df697c2108e55c1431b6f4563128e1fcb436ee56a7156df9c2846a573d42a27"
+artifact = "CotEditor.app"
+os = "macos/arm64"
+
+# Direct app download: the cask includes CLI artifacts, completions, or scripts.
 [bootstrap.packages."macos-app:firefox"]
 version = "161.0.1"
 url = "https://download-installer.cdn.mozilla.net/pub/firefox/releases/161.0.1/mac/en-US/Firefox%20161.0.1.dmg"
@@ -101,14 +109,6 @@ version = "1.0.0"
 url = "https://blob.superlogical.com/public/rex-app/stable-arm64/Rex-1.0.0-2275.dmg"
 sha256 = "c34b74e98ccdbeb318945534f23cb49330d9a45a3ec4d7e5d71f5db12479ab62"
 artifact = "Rex.app"
-os = "macos/arm64"
-
-# Direct app download: the cask includes CLI artifacts, completions, or scripts.
-[bootstrap.packages."macos-app:textmate"]
-version = "2.0.23"
-url = "https://github.com/textmate/textmate/releases/download/v2.0.23/TextMate_2.0.23.tbz"
-sha256 = "f8dba933209bd01070028892474bf0b72f36c673f7bcb8da5973f93ddc387420"
-artifact = "TextMate.app"
 os = "macos/arm64"
 
 # Direct app download: the cask includes CLI artifacts, completions, or scripts.
