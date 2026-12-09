@@ -37,6 +37,7 @@
 "macos-app:rectangle" = { cask = "rectangle", os = "macos" }
 "macos-app:scroll-reverser" = { cask = "scroll-reverser", os = "macos" }
 "macos-app:sloth" = { cask = "sloth", os = "macos" }
+"macos-app:transmit" = { cask = "transmit", os = "macos" }
 
 # Direct app download: the cask includes CLI artifacts, completions, or scripts.
 [bootstrap.packages."macos-app:calibre"]
