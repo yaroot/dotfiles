@@ -1,0 +1,119 @@
+# macOS app bundles only; mise installation and dev tools are managed separately.
+# Run the package commands in README from this directory.
+# Cask metadata: https://formulae.brew.sh/api/cask.json
+# Direct downloads are pinned; update version, URL, and SHA-256 together.
+# Existing apps are not adopted automatically. See README before enabling adoption.
+
+# Manual installations (sources and instructions in README):
+# font-iosevka-ss04: font; macos-app only installs app bundles.
+# font-mononoki: fonts; macos-app only installs app bundles.
+# garmin-express: requires a pkg installer.
+
+# Wishlist (not installed):
+# block-goose
+# bruno
+# gcloud-cli
+# google-cloud-sdk
+# kextviewr
+# logseq
+# netiquette
+# oversight
+# rclone-ui
+# steamcmd
+# taskexplorer
+# ungoogled-chromium
+# vmware-fusion
+# wireshark-app
+# zed-delta
+
+[bootstrap.packages]
+"macos-app:dbx" = { cask = "dbx", os = "macos" }
+"macos-app:fastrawviewer" = { cask = "fastrawviewer", os = "macos" }
+"macos-app:headlamp" = { cask = "headlamp", os = "macos" }
+"macos-app:input-source-pro" = { cask = "input-source-pro", os = "macos" }
+"macos-app:iterm2" = { cask = "iterm2", os = "macos" }
+"macos-app:numi" = { cask = "numi", os = "macos" }
+"macos-app:rectangle" = { cask = "rectangle", os = "macos" }
+"macos-app:scroll-reverser" = { cask = "scroll-reverser", os = "macos" }
+"macos-app:sloth" = { cask = "sloth", os = "macos" }
+"macos-app:transmit" = { cask = "transmit", os = "macos" }
+
+# Direct app download: the cask includes CLI artifacts, completions, or scripts.
+[bootstrap.packages."macos-app:calibre"]
+version = "9.20.0"
+url = "https://download.calibre-ebook.com/9.20.0/calibre-9.20.0.dmg"
+sha256 = "f8537b8c34f9694eecead09343683ba6f0cebee029926d376ea18c510f998faf"
+artifact = "calibre.app"
+os = "macos/arm64"
+
+# Direct app download: the cask includes CLI artifacts, completions, or scripts.
+[bootstrap.packages."macos-app:firefox"]
+version = "161.0.1"
+url = "https://download-installer.cdn.mozilla.net/pub/firefox/releases/161.0.1/mac/en-US/Firefox%20161.0.1.dmg"
+sha256 = "ca0d765e5c4bbf95015aafedafcbfb3a5dfd610cbf3287d84f84e82812e48956"
+artifact = "Firefox.app"
+os = "macos/arm64"
+
+# Direct app download: the cask includes CLI artifacts, completions, or scripts.
+[bootstrap.packages."macos-app:ghostty"]
+version = "1.4.0"
+url = "https://release.files.ghostty.org/1.4.0/Ghostty.dmg"
+sha256 = "3a02075dbd24318d778426af41dee5507d53ecc4578ede96912ec9ce6d18d3e8"
+artifact = "Ghostty.app"
+os = "macos/arm64"
+
+# Direct app download: the cask includes CLI artifacts, completions, or scripts.
+[bootstrap.packages."macos-app:iina"]
+version = "1.5.2"
+url = "https://dl.iina.io/IINA.v1.5.2.dmg"
+sha256 = "59f72c0ce3d70f929ced4e4343124705db55fb2aa1acf46d7c8dd1e5b7134b17"
+artifact = "IINA.app"
+os = "macos/arm64"
+
+# Direct app download: the cask includes CLI artifacts, completions, or scripts.
+[bootstrap.packages."macos-app:obsidian"]
+version = "1.15.1"
+url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.15.1/Obsidian-1.15.1.dmg"
+sha256 = "e05c7e3e2262b14c965bb246dcb74a30fc9098bd669e42957c4d9f788d04fdf4"
+artifact = "Obsidian.app"
+os = "macos/arm64"
+
+# Direct app download: the cask includes CLI artifacts, completions, or scripts.
+[bootstrap.packages."macos-app:orbstack"]
+version = "2.2.5"
+url = "https://cdn-updates.orbstack.dev/arm64/OrbStack_v2.2.5_21124_arm64.dmg"
+sha256 = "f2b887d26a21e0a12147eb005297782794b26f461f77c6b9cdfb57f576ad5e6d"
+artifact = "OrbStack.app"
+os = "macos/arm64"
+
+# Direct app download: the cask includes CLI artifacts, completions, or scripts.
+[bootstrap.packages."macos-app:rex-app"]
+version = "1.0.0"
+url = "https://blob.superlogical.com/public/rex-app/stable-arm64/Rex-1.0.0-2275.dmg"
+sha256 = "c34b74e98ccdbeb318945534f23cb49330d9a45a3ec4d7e5d71f5db12479ab62"
+artifact = "Rex.app"
+os = "macos/arm64"
+
+# Direct app download: the cask includes CLI artifacts, completions, or scripts.
+[bootstrap.packages."macos-app:textmate"]
+version = "2.0.23"
+url = "https://github.com/textmate/textmate/releases/download/v2.0.23/TextMate_2.0.23.tbz"
+sha256 = "f8dba933209bd01070028892474bf0b72f36c673f7bcb8da5973f93ddc387420"
+artifact = "TextMate.app"
+os = "macos/arm64"
+
+# Direct app download: the cask includes CLI artifacts, completions, or scripts.
+[bootstrap.packages."macos-app:vlc"]
+version = "3.0.24"
+url = "https://get.videolan.org/vlc/3.0.24/macosx/vlc-3.0.24-arm64.dmg"
+sha256 = "64a89d93cdd30b0e97131743e246373db82d6826ea882d265d46d74b136da2b7"
+artifact = "VLC.app"
+os = "macos/arm64"
+
+# Direct app download: the cask includes CLI artifacts, completions, or scripts.
+[bootstrap.packages."macos-app:zed"]
+version = "1.31.0"
+url = "https://github.com/zed-industries/zed/releases/download/v1.31.0/Zed-aarch64.dmg"
+sha256 = "bc101faab896a34f4f10f09ccb39edbbccc06aa4ba8b220703b6173d7284abf0"
+artifact = "Zed.app"
+os = "macos/arm64"

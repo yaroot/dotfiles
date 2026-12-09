@@ -1,21 +1,8 @@
-# Install
+# Nix CLI packages
 
-https://github.com/DeterminateSystems/nix-installer
-
-# Local setup
-
-    cp username.nix.sample username.nix
-    id -un
-
-Edit username.nix to contain your macOS username as a quoted Nix string.
-username.nix is ignored by Git; create it separately on each laptop.
-Use path:. in flake commands so Nix includes this ignored file.
-flake.lock is also ignored by Git, so dependency pins can stay local.
---no-write-lock-file prevents install and activation commands from writing
-the lock file. Explicit nix flake update commands still update the local
-lock file; keep it so subsequent commands use the updated dependencies.
-
-# Packages
+Install Nix with https://github.com/DeterminateSystems/nix-installer.
+Edit pkgs.nix to choose CLI packages. Determinate manages Nix; this repository
+no longer configures nix-darwin or Homebrew.
 
     # initial install
     nix profile add --no-write-lock-file path:.
@@ -27,22 +14,75 @@ lock file; keep it so subsequent commands use the updated dependencies.
     nix flake update --flake path:.
     nix profile upgrade --all --no-write-lock-file
 
-# Homebrew
+flake.lock is ignored by Git so dependency pins stay local.
+--no-write-lock-file prevents installation commands from writing the lock file.
+Explicit nix flake update commands still update it; keep the local lock file so
+subsequent commands use those dependencies. No username configuration is needed.
 
-Install Homebrew first: https://brew.sh
-Edit homebrew.brews and homebrew.casks in flake.nix to choose packages.
-The initial lists contain mas, Firefox, and Rectangle.
-Determinate continues managing Nix; nix-darwin manages Homebrew packages.
+# macOS apps
 
-    # initial activation
-    sudo nix run --no-write-lock-file github:nix-darwin/nix-darwin/master#darwin-rebuild -- switch --flake path:.#mac --no-write-lock-file
+Install mise yourself and manage your dev tools separately. This directory's
+mise.toml declares only macOS apps, using mise's macos-app package manager:
+https://mise.jdx.dev/bootstrap/packages/macos-app.html
 
-    # apply configuration changes and update Homebrew packages
-    sudo darwin-rebuild switch --flake path:.#mac --no-write-lock-file
+Run these commands from this directory on the target Mac, using a mise version
+that supports bootstrap.packages and macos-app:
 
-    # update flake dependencies before applying
-    nix flake update --flake path:.
-    sudo darwin-rebuild switch --flake path:.#mac --no-write-lock-file
+    # trust this repository's configuration after reviewing it
+    mise trust
 
-Homebrew package versions are not pinned by flake.lock.
+    # inspect declared apps and preview installation
+    mise bootstrap packages status
+    mise bootstrap packages apply --manager macos-app --dry-run
 
+    # install missing apps or apply changed direct-download declarations
+    mise bootstrap packages apply --manager macos-app
+
+    # preview and upgrade installed apps
+    mise bootstrap packages upgrade --manager macos-app --dry-run
+    mise bootstrap packages upgrade --manager macos-app
+
+Apps install into /Applications. macos-app requires no Homebrew installation,
+even when an entry uses the public Homebrew cask index for release metadata.
+Only app bundles are installed: CLI links, shell completions, man pages, and
+Homebrew install/uninstall scripts are not installed or run. Set up any app CLI
+integration separately using the vendor's instructions. OrbStack's additional
+setup is also left to the app's own first-run workflow.
+
+Entries with cask follow the current official cask release. Apply leaves an
+installed cask-backed app alone; upgrade updates it subject to mise's rules for
+self-updating and running apps.
+
+Direct-download entries are pinned because their casks contain unsupported
+artifacts, or because the app has no current cask. To update one, change its
+version, download URL, and SHA-256 together, then apply. Check the archive's
+actual app-bundle name against artifact. Prefer Apple Silicon or universal
+downloads; these entries target Apple Silicon Macs. Rectangle provides window
+management with native Apple Silicon support: https://rectangleapp.com/
+
+## Existing apps and removal
+
+Mise refuses to overwrite an existing app it does not own. To adopt an identical
+bundle, add adopt = true to that app's declaration (expand an inline cask entry
+if needed). Mise downloads the declared release and compares it with the
+installed bundle; a different build fails adoption without changing that app.
+A dry run cannot verify that the bundles match. Resolve a mismatch manually
+before retrying. Stop managing an app with another installer before adoption.
+Adoption is disabled by default in this manifest.
+
+Removing an entry leaves its app installed. macos-app does not support prune or
+state = "absent"; remove the app bundle yourself when desired. This repository
+does not automate removal of Homebrew or existing applications.
+
+## Manual installations
+
+These former casks cannot be installed by macos-app:
+
+- font-iosevka-ss04: download the SS04 font archive from
+  https://github.com/be5invis/Iosevka/releases and install with Font Book.
+- font-mononoki: download fonts from
+  https://github.com/madmalik/mononoki/releases and install with Font Book.
+- garmin-express: download from https://www.garmin.com/express and run its pkg
+  installer. macos-app cannot run pkg installers.
+
+The manifest preserves the former commented-out casks as an inactive wishlist.
