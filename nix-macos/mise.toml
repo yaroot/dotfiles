@@ -39,12 +39,12 @@
 "macos-app:transmit" = { cask = "transmit", os = "macos" }
 
 # Direct app download: the cask includes CLI artifacts, completions, or scripts.
-[bootstrap.packages."macos-app:calibre"]
-version = "9.20.0"
-url = "https://download.calibre-ebook.com/9.20.0/calibre-9.20.0.dmg"
-sha256 = "f8537b8c34f9694eecead09343683ba6f0cebee029926d376ea18c510f998faf"
-artifact = "calibre.app"
-os = "macos/arm64"
+# [bootstrap.packages."macos-app:calibre"]
+# version = "9.20.0"
+# url = "https://download.calibre-ebook.com/9.20.0/calibre-9.20.0.dmg"
+# sha256 = "f8537b8c34f9694eecead09343683ba6f0cebee029926d376ea18c510f998faf"
+# artifact = "calibre.app"
+# os = "macos/arm64"
 
 # Direct app download: the cask includes CLI artifacts, completions, or scripts.
 [bootstrap.packages."macos-app:firefox"]
