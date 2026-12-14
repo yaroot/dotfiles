@@ -32,6 +32,7 @@
 "macos-app:headlamp" = { cask = "headlamp", os = "macos" }
 "macos-app:input-source-pro" = { cask = "input-source-pro", os = "macos" }
 "macos-app:iterm2" = { cask = "iterm2", os = "macos" }
+"macos-app:keepingyouawake" = { cask = "keepingyouawake", os = "macos" }
 "macos-app:numi" = { cask = "numi", os = "macos" }
 "macos-app:rectangle" = { cask = "rectangle", os = "macos" }
 "macos-app:scroll-reverser" = { cask = "scroll-reverser", os = "macos" }
